@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<store>
+    <product id="sp01" category="Điện tử" price="100000" currency="VND"/>
+    <product id="sp02" category="Thời trang" price="150000" currency="USD"/>
+    <product id="sp03" category="Mỹ Phẩm" price="180000" currency="VND"/>
+  
+    
+</store>
+
