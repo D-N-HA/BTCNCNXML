@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE library SYSTEM "thuvien.dtd">
+
+<library>
+    <book>
+        <title>Lập trình web</title>
+        <author>Nguyễn Văn A</author>
+        <year>2010</year>
+        <genre>Lập trình</genre>
+           
+    </book>
+    
+     <book>
+        <title>Lập trình hướng đối tượng</title>
+        <author>Nguyễn Văn B</author>
+        <year>2011</year>
+        <genre>Giáo trình</genre>
+
+           
+    </book>
+    
+    
+     <book>
+        <title>Mạng máy tính</title>
+        <author>Nguyễn Văn C</author>
+        <year>2012</year>
+        <genre>Công nghệ thông tin</genre>
+           
+    </book>
+    
+     <book>
+        <title>Hệ thống thông tin địa lý</title>
+        <author>Nguyễn Văn D</author>
+        <year>2013</year>
+        <genre>Giáo trình</genre>
+           
+    </book>
+</library>
+

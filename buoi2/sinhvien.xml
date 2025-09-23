@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE class SYSTEM "sinhvien.dtd">
+<class>
+    <student>
+        <id>SV01</id>
+        <name>Nguyễn Văn A</name>
+        <subjects>
+            <subject>
+                <subject_name>Lập trình web</subject_name>
+                <score>8</score>
+                
+            </subject>
+            
+            <subject>
+                <subject_name>Hệ thống thông tin địa lý</subject_name>
+                <score>8.5</score>
+                
+            </subject>
+        </subjects>
+    </student>
+    
+     <student>
+        <id>SV02</id>
+        <name>Nguyễn Văn B</name>
+        <subjects>
+            <subject>
+                <subject_name>Lập trình hướng đối tượng</subject_name>
+                <score>8.5</score>
+                
+            </subject>
+            
+            <subject>
+                <subject_name>Lập trình web</subject_name>
+                <score>9</score>
+                
+            </subject>
+        </subjects>
+    </student>
+    
+     <student>
+        <id>SV03</id>
+        <name>Nguyễn Văn C</name>
+        <subjects>
+            <subject>
+                <subject_name>Mạng máy tính</subject_name>
+                <score>9</score>
+                
+            </subject>
+            
+            <subject>
+                <subject_name>Hệ thống thông tin địa lý</subject_name>
+                <score>9</score>
+                
+            </subject>
+        </subjects>
+    </student>
+    
+    
+</class>
+

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE elearning  SYSTEM "khoahoc.dtd">
+
+<elearning xmlns:course="http://example.com/course"
+           xmlns:instructor="http://example.com/instructor"
+           xmlns:student="http://example.com/student">
+    
+    <course:course id="C001" category="Lập trình">
+        <course:title>Python cơ bản</course:title>
+        
+        <instructor:instructor id="GV01">
+            <instructor:name>Nguyễn Văn A</instructor:name>
+            <instructor:email>nva@gmail.com</instructor:email>
+         
+        </instructor:instructor>
+        
+        <course:students>
+            <student:student id="SV01" progress="80">
+                <student:name>Nguyễn Thị C</student:name>
+            </student:student>
+            
+            <student:student id="SV02" progress="85">
+                <student:name>Nguyễn Thị D</student:name>
+            </student:student>
+        </course:students>
+        
+    </course:course>
+   
+   
+    <course:course id="C002" category="Thiết kế">
+        <course:title>Thiết kế web</course:title>
+        
+        <instructor:instructor id="GV02">
+            <instructor:name>Nguyễn Văn B</instructor:name>
+            <instructor:email>nvb@gmail.com</instructor:email>
+            
+            
+        </instructor:instructor>
+        
+        <course:students>
+            <student:student id="SV03" progress="90">
+                <student:name>Nguyễn Thị Loan</student:name>
+            </student:student>
+            
+            <student:student id="SV04" progress="85">
+                <student:name>Nguyễn Thị Đào</student:name>
+            </student:student>
+        </course:students>
+        
+        
+        
+    </course:course>
+    
+    
+   
+
+</elearning>
+
