@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<orders xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="orders.xsd">
+    <order id="O01">
+        <product id="P01">
+            <name>Áo thun nữ</name>
+            <quantity>3</quantity>
+        </product>
+        <product id="P02">
+            <name>Quần jeans nữ</name>
+            <quantity>2</quantity>
+        </product>
+    </order>
+
+    <order id="O02">
+        <product id="P03">
+            <name>Giày thể thao</name>
+            <quantity>5</quantity>
+        </product>
+        <product id="P04">
+            <name>Túi xách nữ</name>
+            <quantity>4</quantity>
+        </product>
+        
+    </order>
+</orders>

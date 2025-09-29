@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<library xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="library.xsd">
+    <book id="A01">
+        <title>Lập trình Python</title>
+        <author>Nguyễn Văn A</author>
+        <year>2020</year>
+        <genre>Công nghệ thông tin</genre>
+    </book>
+
+    <book id="A02">
+        <title>Nguyên lý kế toán</title>
+        <author>Trần Thị B</author>
+        <year>2015</year>
+        <genre>Kinh tế</genre>
+    </book>
+
+    <book id="A03">
+        <title>Văn học Việt Nam </title>
+        <author>Nguyễn Văn C</author>
+        <year>2013</year>
+        <genre>Văn học</genre>
+    </book>
+</library>

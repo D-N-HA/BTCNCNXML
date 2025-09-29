@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<students xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="students.xsd">
+    <student id="SV01">
+        <name>Nguyễn Văn A</name>
+        <dob>2001-02-10</dob>
+        <major>Công nghệ thông tin</major>
+
+    </student>
+
+    <student id="SV02">
+        <name>Nguyễn Thị B</name>
+        <dob>2002-03-11</dob>
+        <major>Kế toán</major>
+    
+    </student>
+
+    
+
+</students>
