@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+
+
+  <xs:simpleType name="maType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  
+  <xs:simpleType name="tenType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="50"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+
+  <xs:simpleType name="phoneType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="0[0-9]{9}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tenKhoaType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z ]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="DonViType">
+    <xs:sequence>
+      <xs:element name="ma" type="maType"/>
+      <xs:element name="ten" type="tenType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+
+  <xs:complexType name="LopType">
+    <xs:complexContent>
+      <xs:extension base="DonViType"/>
+    </xs:complexContent>
+  </xs:complexType>
+
+  
+  <xs:complexType name="KhoaType">
+    <xs:sequence>
+      <xs:element name="ma" type="maType"/>
+      <xs:element name="ten" type="tenKhoaType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+ 
+  <xs:element name="DSSV">
+    <xs:complexType>
+      <xs:sequence>
+        
+     
+        <xs:element name="sinhvien" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="mssv" type="maType"/>
+              <xs:element name="hoten" type="tenType"/>
+              <xs:element name="email" type="xs:string"/>
+              <xs:element name="diachi" type="xs:string"/>
+              <xs:element name="sdt" type="phoneType"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+     
+        <xs:element name="lop" type="LopType" minOccurs="0" maxOccurs="unbounded"/>
+
+     
+        <xs:element name="khoa" type="KhoaType" minOccurs="0" maxOccurs="unbounded"/>
+
+        
+        <xs:element name="thuoc" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="mssv_ref" type="maType"/>
+              <xs:element name="malop_ref" type="maType"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="quanly" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="malop_ref" type="maType"/>
+              <xs:element name="makhoa_ref" type="maType"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+      </xs:sequence>
+    </xs:complexType>
+
+    <xs:key name="pk_sinhvien">
+      <xs:selector xpath="sinhvien"/>
+      <xs:field xpath="mssv"/>
+    </xs:key>
+
+    <xs:key name="pk_lop">
+      <xs:selector xpath="lop"/>
+      <xs:field xpath="ma"/>
+    </xs:key>
+
+    <xs:key name="pk_khoa">
+      <xs:selector xpath="khoa"/>
+      <xs:field xpath="ma"/>
+    </xs:key>
+
+    
+    <xs:keyref name="fk_thuoc_mssv" refer="pk_sinhvien">
+      <xs:selector xpath="thuoc"/>
+      <xs:field xpath="mssv_ref"/>
+    </xs:keyref>
+
+    <xs:keyref name="fk_thuoc_lop" refer="pk_lop">
+      <xs:selector xpath="thuoc"/>
+      <xs:field xpath="malop_ref"/>
+    </xs:keyref>
+
+    <xs:keyref name="fk_quanly_lop" refer="pk_lop">
+      <xs:selector xpath="quanly"/>
+      <xs:field xpath="malop_ref"/>
+    </xs:keyref>
+
+    <xs:keyref name="fk_quanly_khoa" refer="pk_khoa">
+      <xs:selector xpath="quanly"/>
+      <xs:field xpath="makhoa_ref"/>
+    </xs:keyref>
+
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DSSV xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="dssv.xsd">
+    <sinhvien>
+        <mssv>SV01</mssv>
+        <hoten>Nguyen Thi An</hoten>
+        <email>nta@gmail.com</email>
+        <diachi>Mau than, can tho</diachi>
+        <sdt>0923456789</sdt>
+    </sinhvien>
+    <sinhvien>
+        <mssv>SV02</mssv>
+        <hoten>Nguyen Thi Van</hoten>
+        <email>ntv@gmail.com</email>
+        <diachi>TPHCM</diachi>
+        <sdt>0923456787</sdt>
+    </sinhvien>
+    <sinhvien>
+        <mssv>SV03</mssv>
+        <hoten>Nguyen Van Cuong</hoten>
+        <email>nvc@gmail.com</email>
+        <diachi>Ha Noi</diachi>
+        <sdt>0923456678</sdt>
+    </sinhvien>
+
+    <lop>
+        <ma>L01</ma>
+        <ten>CNTT2211</ten>
+    </lop>
+
+    <lop>
+        <ma>L02</ma>
+        <ten>NNA2211</ten>
+    </lop>
+    <lop>
+        <ma>L03</ma>
+        <ten>KT2211</ten>
+    </lop>
+    <khoa>
+        <ma>K01</ma>
+        <ten>congnghethongtin</ten>
+    </khoa>
+     <khoa>
+        <ma>K02</ma>
+        <ten>inhte</ten>
+    </khoa>
+     <khoa>
+        <ma>K03</ma>
+        <ten>Ngoai ngu</ten>
+    </khoa>
+    <thuoc>
+        <mssv_ref>SV01</mssv_ref>
+        <malop_ref>L01</malop_ref>
+    </thuoc>
+    <thuoc>
+        <mssv_ref>SV02</mssv_ref>
+        <malop_ref>L02</malop_ref>
+    </thuoc>
+    <thuoc>
+        <mssv_ref>SV03</mssv_ref>
+        <malop_ref>L03</malop_ref>
+    </thuoc>
+    <quanly>
+        <malop_ref>L01</malop_ref>
+        <makhoa_ref>K01</makhoa_ref>
+    </quanly>
+     <quanly>
+        <malop_ref>L02</malop_ref>
+        <makhoa_ref>K01</makhoa_ref>
+    </quanly>
+     <quanly>
+        <malop_ref>L02</malop_ref>
+        <makhoa_ref>K03</makhoa_ref>
+    </quanly>
+
+</DSSV>

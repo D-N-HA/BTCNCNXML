@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://quanlyquanan.com"
+           xmlns="http://quanlyquanan.com"
+           elementFormDefault="qualified">
+
+
+  <xs:element name="QUANAN">
+    <xs:complexType>
+      <xs:sequence>
+        
+  
+        <xs:element name="BANs">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="BAN" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="TENBAN" type="xs:string"/>
+                    <xs:element name="SOBAN" type="xs:int"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+    
+        <xs:element name="NHANVIENs">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NHANVIEN" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="MANV" type="xs:string"/>
+                    <xs:element name="TENNV" type="xs:string"/>
+                    <xs:element name="SDT" type="xs:string"/>
+                    <xs:element name="DIACHI" type="xs:string"/>
+                    <xs:element name="GIOITINH" type="xs:string"/>
+                    <xs:element name="USERNAME">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:minLength value="6"/>
+                          <xs:maxLength value="50"/>
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                    <xs:element name="PASSWORD">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:minLength value="10"/>
+                          <xs:maxLength value="50"/>
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+     
+        <xs:element name="MONs">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MON" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="MAMON" type="xs:string"/>
+                    <xs:element name="TENMON" type="xs:string"/>
+                    <xs:element name="GIA" type="xs:float"/>
+                    <xs:element name="HINHANH" type="xs:string"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+      
+        <xs:element name="HOADONs">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="HOADON" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="SOHD" type="xs:string"/>
+                    <xs:element name="NGAYLAP" type="xs:date"/>
+                    <xs:element name="TONGTIEN" type="xs:float"/>
+                    <xs:element name="MANV" type="xs:string"/>  
+                    <xs:element name="TENBAN" type="xs:string"/> 
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="CTHDs">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CTHD" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="SOHD" type="xs:string"/> 
+                    <xs:element name="MAMON" type="xs:string"/> 
+                    <xs:element name="SOLUONG" type="xs:int"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+      </xs:sequence>
+    </xs:complexType>
+
+    
+    <xs:key name="Key_Ban">
+      <xs:selector xpath="BANs/BAN"/>
+      <xs:field xpath="TENBAN"/>
+    </xs:key>
+
+    <xs:key name="Key_NhanVien">
+      <xs:selector xpath="NHANVIENs/NHANVIEN"/>
+      <xs:field xpath="MANV"/>
+    </xs:key>
+
+    <xs:key name="Key_Mon">
+      <xs:selector xpath="MONs/MON"/>
+      <xs:field xpath="MAMON"/>
+    </xs:key>
+
+    <xs:key name="Key_HoaDon">
+      <xs:selector xpath="HOADONs/HOADON"/>
+      <xs:field xpath="SOHD"/>
+    </xs:key>
+
+   
+    <xs:keyref name="FK_HoaDon_Ban" refer="Key_Ban">
+      <xs:selector xpath="HOADONs/HOADON"/>
+      <xs:field xpath="TENBAN"/>
+    </xs:keyref>
+
+    <xs:keyref name="FK_HoaDon_NhanVien" refer="Key_NhanVien">
+      <xs:selector xpath="HOADONs/HOADON"/>
+      <xs:field xpath="MANV"/>
+    </xs:keyref>
+
+    <xs:keyref name="FK_CTHD_HoaDon" refer="Key_HoaDon">
+      <xs:selector xpath="CTHDs/CTHD"/>
+      <xs:field xpath="SOHD"/>
+    </xs:keyref>
+
+    <xs:keyref name="FK_CTHD_Mon" refer="Key_Mon">
+      <xs:selector xpath="CTHDs/CTHD"/>
+      <xs:field xpath="MAMON"/>
+    </xs:keyref>
+
+  </xs:element>
+</xs:schema>
